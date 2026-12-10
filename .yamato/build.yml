@@ -92,7 +92,8 @@ windows-x64:
       cmake -S . -DBUILD_SHARED_LIBS=OFF -DCMAKE_GENERATOR_PLATFORM=x64
     - YASM-VERSION-GEN.bat
     - |
-      "%ProgramFiles(x86)%\MSBuild\14.0\bin\msbuild.exe" yasm.sln /p:Configuration=Release /t:yasm
+      for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.Component.MSBuild -find MSBuild\**\Bin\MSBuild.exe`) do set "MSBUILD=%%i"
+      "%MSBUILD%" yasm.sln /p:Configuration=Release /t:yasm || exit /b 1
     - mkdir -p build
     - cp Release\yasm.exe build
     - cp COPYING build\LICENSE
