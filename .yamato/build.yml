@@ -94,14 +94,14 @@ windows-x64:
     - |
       for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.Component.MSBuild -find MSBuild\**\Bin\MSBuild.exe`) do set "MSBUILD=%%i"
       "%MSBUILD%" yasm.sln /p:Configuration=Release /t:yasm || exit /b 1
-    - mkdir -p build
-    - cp Release\yasm.exe build
-    - cp COPYING build\LICENSE
-    - cp BSD.txt build
+    - mkdir build
+    - copy Release\yasm.exe build
+    - copy COPYING build\LICENSE
+    - copy BSD.txt build
     # bitvect is under the Artistic license, not BSD
-    - cp Artistic.txt build
-    - cp libyasm/bitvect.c build
-    - cp libyasm/bitvect.h build
+    - copy Artistic.txt build
+    - copy libyasm\bitvect.c build
+    - copy libyasm\bitvect.h build
     - curl.exe -sSLo bsdtar.zip https://public-stevedore.unity3d.com/r/public/bsdtar-win-x64/3.8.11-2_7e023985_8307dc934332c6f8105d8e7e19e1491e7bee66663412dc4fa8945b0a3880b626.zip
     - powershell -NoProfile -Command "if ((Get-FileHash bsdtar.zip -Algorithm SHA256).Hash -ne '8307dc934332c6f8105d8e7e19e1491e7bee66663412dc4fa8945b0a3880b626') { Write-Error 'bsdtar-win-x64 package hash does not match'; exit 1 }"
     - tar.exe -xf bsdtar.zip bsdtar.exe
