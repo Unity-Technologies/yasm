@@ -1,5 +1,5 @@
 linux:
-  name: "Linux"
+  name: "Build Linux (x64)"
   agent:
     type: Unity::VM
     image: build-system/unity-ubuntu-18.04:v2.1411732
@@ -37,7 +37,7 @@ linux:
         - test-suite.log
 
 macos-arm64:
-  name: "macOS (arm64)"
+  name: "Build macOS (arm64)"
   agent:
     type: Unity::VM::osx
     image: slough-ops/macos-13-arm64-xcode:v0.0.8-1332462
@@ -78,7 +78,7 @@ macos-arm64:
         - test-suite.log
 
 windows-x64:
-  name: "Windows (x64)"
+  name: "Build Windows (x64)"
   agent:
     type: Unity::VM
     image: build-system/unity-ws2025-24H2-vs2022:v2.11250014
@@ -111,7 +111,7 @@ windows-x64:
         - test-suite.log
 
 windows-arm64:
-  name: "Windows (arm64)"
+  name: "Build Windows (arm64)"
   agent:
     type: Unity::VM::Azure
     image: desktop/win11-arm64-unity:v2.9233077
