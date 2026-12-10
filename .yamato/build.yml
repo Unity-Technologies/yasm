@@ -86,7 +86,10 @@ windows-x64:
   commands:
     - gsudo choco install python3 -y
     - gsudo choco install cmake -y
-    - cmake -S . -DBUILD_SHARED_LIBS=OFF -DCMAKE_GENERATOR_PLATFORM=x64
+    - |
+      for /d %%d in ("C:\Python3*") do set "PYDIR=%%d"
+      set "PATH=%PYDIR%;%PYDIR%\Scripts;C:\Program Files\CMake\bin;%PATH%"
+      cmake -S . -DBUILD_SHARED_LIBS=OFF -DCMAKE_GENERATOR_PLATFORM=x64
     - YASM-VERSION-GEN.bat
     - |
       "%ProgramFiles(x86)%\MSBuild\14.0\bin\msbuild.exe" yasm.sln /p:Configuration=Release /t:yasm
