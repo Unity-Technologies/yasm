@@ -35,45 +35,6 @@ linux:
       paths:
         - test-suite.log
 
-macos-x64:
-  name: "macOS (x64)"
-  agent:
-    type: Unity::VM::osx
-    image: build-system/unity-macos-10.15:v2.2005664
-    flavor: b1.small
-  commands:
-    - |
-      set -euo pipefail
-      brew install automake autoconf
-    - |
-      set -euo pipefail
-      ./autogen.sh
-      make
-      make check 
-      mkdir -p build
-      cp ./yasm ./build/
-      cp COPYING ./build/LICENSE
-      cp BSD.txt ./build/
-      # bitvect is under the Artistic license, not BSD
-      cp Artistic.txt ./build/
-      cp libyasm/bitvect.c ./build/
-      cp libyasm/bitvect.h ./build/
-      wget https://public-stevedore.unity3d.com/r/public/7zip-mac-x64/24.07_9eb0ed9_7e1c33c7bc97514e2ab38ec6bd304e6986cd792c33356498057d9e54bc1f1d2d.zip
-      actual_hash=$(shasum -a 256 24.07_9eb0ed9_7e1c33c7bc97514e2ab38ec6bd304e6986cd792c33356498057d9e54bc1f1d2d.zip | cut -f1 -d' ')
-      if [ "$actual_hash" != 7e1c33c7bc97514e2ab38ec6bd304e6986cd792c33356498057d9e54bc1f1d2d ] ; then
-        echo "Error: 7za package hash does not match"
-        exit 1
-      fi
-      unzip 24.07_9eb0ed9_7e1c33c7bc97514e2ab38ec6bd304e6986cd792c33356498057d9e54bc1f1d2d.zip 7za
-      cd build && ../7za a yasm-mac-x64.7z *
-  artifacts:
-    build:
-      paths:
-        - build/yasm-mac-x64.7z
-    test-results:
-      paths:
-        - test-suite.log
-
 macos-arm64:
   name: "macOS (arm64)"
   agent:
@@ -151,7 +112,6 @@ deploy-test:
     flavor: b1.small
   dependencies:
     - .yamato/build.yml#linux
-    - .yamato/build.yml#macos-x64
     - .yamato/build.yml#macos-arm64
     - .yamato/build.yml#windows
   commands:
@@ -173,7 +133,6 @@ deploy-public:
     flavor: b1.small
   dependencies:
     - .yamato/build.yml#linux
-    - .yamato/build.yml#macos-x64
     - .yamato/build.yml#macos-arm64
     - .yamato/build.yml#windows
   commands:
