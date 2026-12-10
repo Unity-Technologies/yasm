@@ -7,7 +7,7 @@ linux:
   commands:
     - ./autogen.sh
     - make
-    - make check 
+    - make check
     - mkdir -p build
     - cp ./yasm ./build/
     - cp COPYING ./build/LICENSE
@@ -51,7 +51,7 @@ macos-arm64:
       set -euo pipefail
       ./autogen.sh
       make
-      make check 
+      make check
       mkdir -p build
       cp ./yasm ./build/
       cp COPYING ./build/LICENSE
@@ -108,7 +108,19 @@ windows:
     test-results:
       paths:
         - test-suite.log
-        
+
+pull-request:
+  name: "Pull request checks"
+  dependencies:
+    - .yamato/build.yml#linux
+    - .yamato/build.yml#macos-arm64
+    - .yamato/build.yml#windows
+  triggers:
+    pull_requests:
+      - targets:
+          only:
+            - "yamato"
+
 deploy-test:
   name: "Deploy to Stevedore (Test repository)"
   agent:
@@ -129,7 +141,7 @@ deploy-test:
       - "/.*/"
       except:
       - "master"
-      
+
 deploy-public:
   name: "Deploy to Stevedore (Public repository)"
   agent:
