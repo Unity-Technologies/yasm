@@ -132,15 +132,15 @@ windows-arm64:
     - copy Artistic.txt build
     - copy libyasm\bitvect.c build
     - copy libyasm\bitvect.h build
-    - curl -sSfLO https://public-stevedore.unity3d.com/r/public/bsdtar-win-arm64/3.8.10_5557810b_9243e4390884d99b98dd52ede8a7dfa5ba5e867e546b10928ad02eccb2433b64.zip
+    - curl -sSfLO https://public-stevedore.unity3d.com/r/public/bsdtar-win-arm64/3.8.11-2_7e023985_0ddd635f5acdfa1324dd3a362117dcdb491c9eb73523fb31f244d88c6d970032.zip
     - |
-      powershell -NoProfile -Command "if ((Get-FileHash 3.8.10_5557810b_9243e4390884d99b98dd52ede8a7dfa5ba5e867e546b10928ad02eccb2433b64.zip).Hash -ne '9243e4390884d99b98dd52ede8a7dfa5ba5e867e546b10928ad02eccb2433b64') { Write-Error 'bsdtar-win-arm64 package hash does not match'; exit 1 }"
-    - tar -xf 3.8.10_5557810b_9243e4390884d99b98dd52ede8a7dfa5ba5e867e546b10928ad02eccb2433b64.zip bsdtar.exe
-    - bsdtar.exe --format 7zip -cf build\yasm-win-arm64.7z -C build yasm.exe LICENSE BSD.txt Artistic.txt bitvect.c bitvect.h
+      powershell -NoProfile -Command "if ((Get-FileHash 3.8.11-2_7e023985_0ddd635f5acdfa1324dd3a362117dcdb491c9eb73523fb31f244d88c6d970032.zip).Hash -ne '0ddd635f5acdfa1324dd3a362117dcdb491c9eb73523fb31f244d88c6d970032') { Write-Error 'bsdtar-win-arm64 package hash does not match'; exit 1 }"
+    - tar -xf 3.8.11-2_7e023985_0ddd635f5acdfa1324dd3a362117dcdb491c9eb73523fb31f244d88c6d970032.zip bsdtar.exe
+    - bsdtar.exe --zstd -cf build\yasm-win-arm64.tar.zst -C build yasm.exe LICENSE BSD.txt Artistic.txt bitvect.c bitvect.h
   artifacts:
     build:
       paths:
-        - build/yasm-win-arm64.7z
+        - build/yasm-win-arm64.tar.zst
 
 pull-request:
   name: "Pull request checks"
