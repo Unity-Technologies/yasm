@@ -85,6 +85,7 @@ windows-x64:
     flavor: b1.medium
   commands:
     - gsudo choco install python3 -y
+    - gsudo choco install cmake -y
     - cmake -S . -DBUILD_SHARED_LIBS=OFF -DCMAKE_GENERATOR_PLATFORM=x64
     - YASM-VERSION-GEN.bat
     - |
