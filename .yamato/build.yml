@@ -18,19 +18,20 @@ linux:
     - cp libyasm/bitvect.h ./build/
     - |
       set -euo pipefail
-      wget https://public-stevedore.unity3d.com/r/public/7zip-linux-x64/24.07_9eb0ed9_c8efe29fa677babdb081ddd890b23883a08327cc3bd391a865cb165b2b08597b.zip
-      actual_hash=$(shasum -a 256 24.07_9eb0ed9_c8efe29fa677babdb081ddd890b23883a08327cc3bd391a865cb165b2b08597b.zip | cut -f1 -d' ')
-      if [ "$actual_hash" != c8efe29fa677babdb081ddd890b23883a08327cc3bd391a865cb165b2b08597b ] ; then
-        echo "Error: 7zip-linux-x64 package hash does not match"
+      wget https://public-stevedore.unity3d.com/r/public/bsdtar-linux-x64/3.8.11-2_7e023985_3f09dbb0758a63d699aa540c19d6530b180f5a9e41621e92042e4d4b0c47b743.zip
+      actual_hash=$(shasum -a 256 3.8.11-2_7e023985_3f09dbb0758a63d699aa540c19d6530b180f5a9e41621e92042e4d4b0c47b743.zip | cut -f1 -d' ')
+      if [ "$actual_hash" != 3f09dbb0758a63d699aa540c19d6530b180f5a9e41621e92042e4d4b0c47b743 ] ; then
+        echo "Error: bsdtar-linux-x64 package hash does not match"
         exit 1
       fi
-      unzip 24.07_9eb0ed9_c8efe29fa677babdb081ddd890b23883a08327cc3bd391a865cb165b2b08597b.zip
+      unzip 3.8.11-2_7e023985_3f09dbb0758a63d699aa540c19d6530b180f5a9e41621e92042e4d4b0c47b743.zip bsdtar
+      chmod +x bsdtar
       cd build
-      ../7za a yasm-linux-x64.7z *
+      ../bsdtar --zstd -cf yasm-linux-x64.tar.zst *
   artifacts:
     build:
       paths:
-        - build/yasm-linux-x64.7z
+        - build/yasm-linux-x64.tar.zst
     test-results:
       paths:
         - test-suite.log
@@ -59,19 +60,19 @@ macos-arm64:
       cp Artistic.txt ./build/
       cp libyasm/bitvect.c ./build/
       cp libyasm/bitvect.h ./build/
-      wget https://public-stevedore.unity3d.com/r/public/7zip-mac-arm64/24.07_9eb0ed9_27611f9240ca3b9087e240200711c3fd1ed4bbb964d6c1ad451f4e29a7c793ed.zip
-      actual_hash=$(shasum -a 256 24.07_9eb0ed9_27611f9240ca3b9087e240200711c3fd1ed4bbb964d6c1ad451f4e29a7c793ed.zip | cut -f1 -d' ')
-      if [ "$actual_hash" != 27611f9240ca3b9087e240200711c3fd1ed4bbb964d6c1ad451f4e29a7c793ed ] ; then
-        echo "Error: 7za package hash does not match"
+      wget https://public-stevedore.unity3d.com/r/public/bsdtar-mac-arm64/3.8.11-2_7e023985_d9df67cf1d52ff43f2601ddbe3f2b9ddeb41ef32e47c72a6969e18b656d3216f.zip
+      actual_hash=$(shasum -a 256 3.8.11-2_7e023985_d9df67cf1d52ff43f2601ddbe3f2b9ddeb41ef32e47c72a6969e18b656d3216f.zip | cut -f1 -d' ')
+      if [ "$actual_hash" != d9df67cf1d52ff43f2601ddbe3f2b9ddeb41ef32e47c72a6969e18b656d3216f ] ; then
+        echo "Error: bsdtar-mac-arm64 package hash does not match"
         exit 1
       fi
-      unzip 24.07_9eb0ed9_27611f9240ca3b9087e240200711c3fd1ed4bbb964d6c1ad451f4e29a7c793ed.zip 7za
-      chmod +x 7za
-      cd build && ../7za a yasm-mac-arm64.7z *
+      unzip 3.8.11-2_7e023985_d9df67cf1d52ff43f2601ddbe3f2b9ddeb41ef32e47c72a6969e18b656d3216f.zip bsdtar
+      chmod +x bsdtar
+      cd build && ../bsdtar --zstd -cf yasm-mac-arm64.tar.zst *
   artifacts:
     build:
       paths:
-        - build/yasm-mac-arm64.7z
+        - build/yasm-mac-arm64.tar.zst
     test-results:
       paths:
         - test-suite.log
@@ -95,11 +96,15 @@ windows:
     - cp Artistic.txt build
     - cp libyasm/bitvect.c build
     - cp libyasm/bitvect.h build
-    - cd build && 7z a yasm-win-x64.7z *
+    - curl.exe -sSLo bsdtar.zip https://public-stevedore.unity3d.com/r/public/bsdtar-win-x64/3.8.11-2_7e023985_8307dc934332c6f8105d8e7e19e1491e7bee66663412dc4fa8945b0a3880b626.zip
+    - powershell -NoProfile -Command "if ((Get-FileHash bsdtar.zip -Algorithm SHA256).Hash -ne '8307dc934332c6f8105d8e7e19e1491e7bee66663412dc4fa8945b0a3880b626') { Write-Error 'bsdtar-win-x64 package hash does not match'; exit 1 }"
+    - tar.exe -xf bsdtar.zip bsdtar.exe
+    - .\bsdtar.exe --zstd -cf yasm-win-x64.tar.zst -C build .
+    - move /Y yasm-win-x64.tar.zst build
   artifacts:
     build:
       paths:
-        - build/yasm-win-x64.7z
+        - build/yasm-win-x64.tar.zst
     test-results:
       paths:
         - test-suite.log
