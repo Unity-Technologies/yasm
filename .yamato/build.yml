@@ -81,9 +81,10 @@ windows-x64:
   name: "Windows (x64)"
   agent:
     type: Unity::VM
-    image: build-system/unity-extra-windows-10:v0.6-921129
+    image: build-system/unity-ws2025-24H2-vs2022:v2.11250014
     flavor: b1.medium
   commands:
+    - gsudo choco install python3 -y
     - cmake -S . -DBUILD_SHARED_LIBS=OFF -DCMAKE_GENERATOR_PLATFORM=x64
     - YASM-VERSION-GEN.bat
     - |
