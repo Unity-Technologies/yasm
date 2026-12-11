@@ -27,7 +27,7 @@ linux:
       unzip 3.8.11-2_7e023985_3f09dbb0758a63d699aa540c19d6530b180f5a9e41621e92042e4d4b0c47b743.zip bsdtar
       chmod +x bsdtar
       cd build
-      ../bsdtar --zstd -cf yasm-linux-x64.tar.zst *
+      ../bsdtar --zstd --mtime "2000-01-01 00:00:00 UTC" --uid 1000 --gid 1000 --uname unity --gname unity -cf yasm-linux-x64.tar.zst *
   artifacts:
     build:
       paths:
@@ -68,7 +68,7 @@ macos-arm64:
       fi
       unzip 3.8.11-2_7e023985_d9df67cf1d52ff43f2601ddbe3f2b9ddeb41ef32e47c72a6969e18b656d3216f.zip bsdtar
       chmod +x bsdtar
-      cd build && ../bsdtar --zstd -cf yasm-mac-arm64.tar.zst *
+      cd build && ../bsdtar --zstd --mtime "2000-01-01 00:00:00 UTC" --uid 1000 --gid 1000 --uname unity --gname unity -cf yasm-mac-arm64.tar.zst *
   artifacts:
     build:
       paths:
@@ -105,7 +105,7 @@ windows-x64:
     - curl.exe -sSLo bsdtar.zip https://public-stevedore.unity3d.com/r/public/bsdtar-win-x64/3.8.11-2_7e023985_8307dc934332c6f8105d8e7e19e1491e7bee66663412dc4fa8945b0a3880b626.zip
     - powershell -NoProfile -Command "if ((Get-FileHash bsdtar.zip -Algorithm SHA256).Hash -ne '8307dc934332c6f8105d8e7e19e1491e7bee66663412dc4fa8945b0a3880b626') { Write-Error 'bsdtar-win-x64 package hash does not match'; exit 1 }"
     - tar.exe -xf bsdtar.zip bsdtar.exe
-    - .\bsdtar.exe --zstd -cf yasm-win-x64.tar.zst -C build .
+    - .\bsdtar.exe --zstd --mtime "2000-01-01 00:00:00 UTC" --uid 1000 --gid 1000 --uname unity --gname unity -cf yasm-win-x64.tar.zst -C build .
     - move /Y yasm-win-x64.tar.zst build
   artifacts:
     build:
@@ -144,7 +144,7 @@ windows-arm64:
     - |
       powershell -NoProfile -Command "if ((Get-FileHash 3.8.11-2_7e023985_0ddd635f5acdfa1324dd3a362117dcdb491c9eb73523fb31f244d88c6d970032.zip).Hash -ne '0ddd635f5acdfa1324dd3a362117dcdb491c9eb73523fb31f244d88c6d970032') { Write-Error 'bsdtar-win-arm64 package hash does not match'; exit 1 }"
     - "%SystemRoot%\\System32\\tar.exe -xf 3.8.11-2_7e023985_0ddd635f5acdfa1324dd3a362117dcdb491c9eb73523fb31f244d88c6d970032.zip bsdtar.exe"
-    - bsdtar.exe --zstd -cf build\yasm-win-arm64.tar.zst -C build yasm.exe LICENSE BSD.txt Artistic.txt bitvect.c bitvect.h
+    - bsdtar.exe --zstd --mtime "2000-01-01 00:00:00 UTC" --uid 1000 --gid 1000 --uname unity --gname unity -cf build\yasm-win-arm64.tar.zst -C build yasm.exe LICENSE BSD.txt Artistic.txt bitvect.c bitvect.h
   artifacts:
     build:
       paths:
